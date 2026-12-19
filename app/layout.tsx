@@ -3,9 +3,9 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'GreenDocs — Organize o conhecimento. Cuide do futuro.',
-  description: 'GreenDocs transforma documentação e governança em uma rotina simples, rastreável e preparada para crescer.',
-  generator: 'GreenDocs',
+  title: 'Green Vault App — Organize o conhecimento. Cuide do futuro.',
+  description: 'Green Vault App transforma documentação e governança em uma rotina simples, rastreável e preparada para crescer.',
+  generator: 'Green Vault App',
   icons: {
     icon: '/favicon.ico',
     shortcut: '/favicon.ico',

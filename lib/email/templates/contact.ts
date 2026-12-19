@@ -1,6 +1,6 @@
 import type { ContactFormData } from '@/lib/email/types'
 
-const LOGO_ALT = 'GreenDocs'
+const LOGO_ALT = 'Green Vault App'
 
 const BRAND = {
   primary: '#147a52',
@@ -14,15 +14,15 @@ const BRAND = {
 } as const
 
 export function buildContactEmailSubject({ name }: Pick<ContactFormData, 'name'>) {
-  return `[GreenDocs] Contato de ${name}`
+  return `[Green Vault App] Contato de ${name}`
 }
 
 export function buildContactEmailText({ name, email, message }: ContactFormData) {
   const receivedAt = formatDate(new Date())
 
   return [
-    'GREEN DOCS — NOVO CONTATO PELO SITE',
-    '===================================',
+    'GREEN VAULT APP — NOVO CONTATO PELO SITE',
+    '========================================',
     '',
     `Recebido em: ${receivedAt}`,
     '',
@@ -37,7 +37,7 @@ export function buildContactEmailText({ name, email, message }: ContactFormData)
     '',
     '---',
     'Responda diretamente a este e-mail para falar com o contato.',
-    'GreenDocs · SonaCloud Software',
+    'Green Vault App · SonaCloud Software',
   ].join('\n')
 }
 
@@ -51,7 +51,7 @@ export function buildContactEmailHtml(
   const receivedAt = escapeHtml(formatDate(new Date()))
   const logoBlock = logoUrl
     ? `<img src="${escapeHtml(logoUrl)}" alt="${LOGO_ALT}" width="160" height="32" style="display: block; max-width: 160px; width: 160px; height: auto; border: 0;" />`
-    : `<h1 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 700; color: ${BRAND.white};">Green<span style="color: #b8e6cf;">Docs</span></h1>`
+    : `<h1 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 700; color: ${BRAND.white};">Green Vault <span style="color: #b8e6cf;">APP</span></h1>`
 
   return `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -60,7 +60,7 @@ export function buildContactEmailHtml(
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light" />
     <meta name="supported-color-schemes" content="light" />
-    <title>Novo contato — GreenDocs</title>
+    <title>Novo contato — Green Vault App</title>
   </head>
   <body style="margin: 0; padding: 0; background-color: ${BRAND.background}; font-family: Arial, Helvetica, sans-serif; color: ${BRAND.text};">
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: ${BRAND.background}; padding: 32px 16px;">
@@ -92,7 +92,7 @@ export function buildContactEmailHtml(
             <tr>
               <td style="padding: 28px 32px 8px;">
                 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: ${BRAND.text};">
-                  Você recebeu uma nova mensagem pelo site da GreenDocs.
+                  Você recebeu uma nova mensagem pelo site do Green Vault App.
                 </p>
                 <p style="margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: ${BRAND.muted};">
                   Recebido em ${receivedAt}
@@ -157,7 +157,7 @@ export function buildContactEmailHtml(
                 <table role="presentation" cellspacing="0" cellpadding="0" border="0">
                   <tr>
                     <td style="border-radius: 10px; background-color: ${BRAND.primary};">
-                      <a href="mailto:${escapedEmail}?subject=${encodeURIComponent(`Re: Contato GreenDocs — ${name}`)}" style="display: inline-block; padding: 12px 20px; font-size: 14px; font-weight: 700; color: ${BRAND.white}; text-decoration: none;">
+                      <a href="mailto:${escapedEmail}?subject=${encodeURIComponent(`Re: Contato Green Vault App — ${name}`)}" style="display: inline-block; padding: 12px 20px; font-size: 14px; font-weight: 700; color: ${BRAND.white}; text-decoration: none;">
                         Responder para ${escapedName}
                       </a>
                     </td>
@@ -173,8 +173,8 @@ export function buildContactEmailHtml(
             <tr>
               <td style="padding: 18px 32px; border-top: 1px solid ${BRAND.border}; background-color: ${BRAND.background};">
                 <p style="margin: 0; font-size: 12px; line-height: 1.6; color: ${BRAND.muted}; text-align: center;">
-                  GreenDocs · SonaCloud Software<br />
-                  Mensagem enviada automaticamente pelo site greendocs.com
+                  Green Vault App · SonaCloud Software<br />
+                  Mensagem enviada automaticamente pelo site greenvaultapp.com.br
                 </p>
               </td>
             </tr>

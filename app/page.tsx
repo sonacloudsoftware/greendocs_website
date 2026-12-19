@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import {
   ArrowRight,
   ArrowUp,
+  ArrowUpRight,
   BellRing,
   Bot,
   CircleCheck,
@@ -100,8 +101,8 @@ const plans = [
 
 function BrandWordmark() {
   return (
-    <span className="text-xl font-semibold tracking-[-0.04em] text-primary">
-      GreenDocs
+    <span className="text-xl font-bold tracking-[-0.03em] text-primary">
+      Green Vault <span className="text-ink">APP</span>
     </span>
   )
 }
@@ -121,7 +122,7 @@ function Brand() {
   const [logoFailed, setLogoFailed] = useState(false)
 
   return (
-    <a href="#top" className="flex items-center gap-1.5" aria-label="GreenDocs — início">
+    <a href="#top" className="flex items-center gap-1.5" aria-label="Green Vault App — início">
       {logoFailed ? (
         <BrandFallback />
       ) : (
@@ -150,6 +151,47 @@ function SectionEyebrow({ children }: { children: ReactNode }) {
     </p>
   )
 }
+
+function InstagramIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  )
+}
+
+const instagramHighlights = [
+  {
+    tag: 'Produto',
+    title: 'Novidades do Green Vault App',
+    text: 'Lançamentos, melhorias e recursos em primeira mão.',
+    bg: 'bg-mint/70',
+  },
+  {
+    tag: 'Engenharia',
+    title: 'Bastidores da SonaCloud',
+    text: 'Como projetamos software escalável, seguro e simples de usar.',
+    bg: 'bg-muted/80',
+  },
+  {
+    tag: 'Comunidade',
+    title: 'Dicas de governança e IA',
+    text: 'Boas práticas para manter a documentação sempre viva.',
+    bg: 'bg-primary/10',
+  },
+]
 
 export default function Page() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -312,7 +354,7 @@ export default function Page() {
               <span className="text-primary">Cuide do futuro.</span>
             </h1>
             <p className="mt-7 max-w-xl text-pretty text-lg leading-8 text-muted-foreground">
-              GreenDocs transforma documentação e governança em uma rotina simples, rastreável e preparada para
+              Green Vault App transforma documentação e governança em uma rotina simples, rastreável e preparada para
               crescer com seu negócio.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -320,7 +362,7 @@ export default function Page() {
                 href="#contato"
                 className="group inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/15 transition-all hover:-translate-y-0.5 hover:shadow-xl"
               >
-                Conheça a GreenDocs{' '}
+                Conheça o Green Vault App{' '}
                 <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
               </a>
               <a
@@ -387,7 +429,7 @@ export default function Page() {
       <section id="produto" className="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
         <div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
           <div>
-            <SectionEyebrow>Por que GreenDocs</SectionEyebrow>
+            <SectionEyebrow>Por que Green Vault App</SectionEyebrow>
             <h2 className="max-w-lg text-balance text-4xl font-semibold leading-tight tracking-[-0.05em] sm:text-5xl">
               Menos ruído.
               <br />
@@ -425,7 +467,7 @@ export default function Page() {
               <span className="text-mint-strong">um trabalho mais leve.</span>
             </h2>
             <p className="mt-5 max-w-xl text-base leading-7 text-ink-muted">
-              A GreenDocs combina organização, responsabilidade e inteligência para que cada pessoa encontre o
+              O Green Vault App combina organização, responsabilidade e inteligência para que cada pessoa encontre o
               contexto necessário antes de tomar uma decisão.
             </p>
           </div>
@@ -451,7 +493,7 @@ export default function Page() {
               <span className="text-primary">Decida com contexto.</span>
             </h2>
             <p className="mt-5 max-w-lg text-base leading-7 text-muted-foreground">
-              Em vez de abrir dezenas de páginas, pergunte diretamente ao chatbot da GreenDocs. Ele pesquisa nas
+              Em vez de abrir dezenas de páginas, pergunte diretamente ao chatbot do Green Vault App. Ele pesquisa nas
               fontes autorizadas, sintetiza os pontos principais e mostra de onde veio cada resposta.
             </p>
             <ul className="mt-7 grid gap-3 text-sm text-foreground">
@@ -475,7 +517,7 @@ export default function Page() {
                 <Bot size={21} />
               </div>
               <div>
-                <p className="font-semibold">Assistente GreenDocs</p>
+                <p className="font-semibold">Assistente Green Vault App</p>
                 <p className="text-xs text-muted-foreground">Pesquisa segura no seu workspace</p>
               </div>
               <span className="ml-auto size-2 rounded-full bg-primary" />
@@ -486,7 +528,7 @@ export default function Page() {
               </div>
               <div className="max-w-[88%] rounded-2xl rounded-bl-sm border border-border bg-background px-4 py-3 leading-6 text-foreground">
                 <p>
-                  Encontrei 2 documentos relevantes. A LO da unidade Campinas vence em 14/09/2026. Para a
+                  Encontrei 2 documentos relevantes. A LO da unidade Campinas vence em 14/09/2027. Para a
                   renovação, são exigidos o relatório de monitoramento trimestral e a ART do responsável
                   técnico ambiental.
                 </p>
@@ -509,7 +551,7 @@ export default function Page() {
             <SectionEyebrow>Próximo módulo</SectionEyebrow>
             <h2 className="max-w-xl text-balance text-4xl font-semibold leading-tight tracking-[-0.05em] sm:text-5xl">
               Transforme conhecimento em ação com o{' '}
-              <span className="text-primary">Kanban GreenDocs.</span>
+              <span className="text-primary">Kanban Green Vault App.</span>
             </h2>
             <p className="mt-5 max-w-lg text-base leading-7 text-muted-foreground">
               Em breve, sua equipe poderá transformar documentos, pendências e decisões em um fluxo visual de
@@ -661,6 +703,80 @@ export default function Page() {
         </div>
       </section>
 
+      <section id="instagram" className="border-t border-border bg-muted/30">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:px-8 lg:py-24">
+          <div>
+            <SectionEyebrow>Instagram SonaCloud</SectionEyebrow>
+            <h2 className="max-w-xl text-balance text-4xl font-semibold leading-tight tracking-[-0.05em] sm:text-5xl">
+              Acompanhe a SonaCloud{' '}
+              <span className="text-primary">no Instagram.</span>
+            </h2>
+            <p className="mt-5 max-w-lg text-base leading-7 text-muted-foreground">
+              Fique por dentro das atualizações do Green Vault App, bastidores de desenvolvimento e conteúdos
+              publicados pelo time da SonaCloud Software.
+            </p>
+            <a
+              href="https://www.instagram.com/sona_softhouse/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center gap-2.5 rounded-lg bg-primary px-5 py-3.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/15 transition hover:-translate-y-0.5 hover:shadow-xl"
+            >
+              <InstagramIcon size={18} />
+              Seguir @sona_softhouse
+              <ArrowUpRight size={17} />
+            </a>
+          </div>
+
+          <div className="rounded-2xl border border-border bg-background p-5 shadow-sm sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
+              <div className="flex items-center gap-3.5">
+                <div className="grid size-12 place-items-center rounded-full bg-gradient-to-tr from-primary via-teal to-mint-strong p-[2px]">
+                  <div className="grid size-full place-items-center rounded-full bg-background text-primary">
+                    <InstagramIcon size={20} />
+                  </div>
+                </div>
+                <div>
+                  <p className="text-base font-semibold tracking-tight text-foreground">@sona_softhouse</p>
+                  <p className="text-xs text-muted-foreground">SonaCloud Software · Perfil oficial</p>
+                </div>
+              </div>
+              <a
+                href="https://www.instagram.com/sona_softhouse/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/50 px-3.5 py-1.5 text-xs font-semibold text-foreground transition hover:border-primary/40 hover:text-primary"
+              >
+                Abrir perfil <ArrowUpRight size={14} />
+              </a>
+            </div>
+
+            <div className="mt-5 grid gap-4 sm:grid-cols-3">
+              {instagramHighlights.map((item) => (
+                <a
+                  key={item.title}
+                  href="https://www.instagram.com/sona_softhouse/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`group flex flex-col justify-between rounded-xl border border-border/70 p-4 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md ${item.bg}`}
+                >
+                  <div>
+                    <span className="inline-block rounded-full bg-background/80 px-2.5 py-1 text-[11px] font-semibold text-primary">
+                      {item.tag}
+                    </span>
+                    <h3 className="mt-4 text-sm font-semibold leading-snug text-foreground">{item.title}</h3>
+                    <p className="mt-2 text-xs leading-5 text-muted-foreground">{item.text}</p>
+                  </div>
+                  <span className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-primary">
+                    Ver no Instagram
+                    <ArrowUpRight size={13} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section
         id="contato"
         className="bg-[linear-gradient(135deg,var(--primary),var(--teal))] text-primary-foreground"
@@ -674,13 +790,13 @@ export default function Page() {
               Vamos dar mais clareza ao seu conhecimento.
             </h2>
             <p className="mt-5 max-w-md text-base leading-7 text-primary-foreground/75">
-              Conte um pouco sobre o seu time e descubra como a GreenDocs pode simplificar sua rotina.
+              Conte um pouco sobre o seu time e descubra como o Green Vault App pode simplificar sua rotina.
             </p>
             <a
-              href="mailto:hello@greendocs.com"
+              href="mailto:sonacloudsoftware@gmail.com"
               className="mt-6 inline-flex items-center gap-2 text-sm font-semibold underline decoration-primary-foreground/40 underline-offset-4 hover:decoration-primary-foreground"
             >
-              hello@greendocs.com <ArrowRight size={16} />
+              sonacloudsoftware@gmail.com <ArrowRight size={16} />
             </a>
           </div>
           <form onSubmit={handleContactSubmit} className="rounded-2xl bg-background p-6 text-foreground shadow-2xl sm:p-8">
@@ -744,7 +860,18 @@ export default function Page() {
       <footer className="bg-background">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between lg:px-8">
           <Brand />
-          <p>© 2026 GreenDocs · SonaCloud Software</p>
+          <div className="flex flex-wrap items-center gap-5">
+            <a
+              href="https://www.instagram.com/sona_softhouse/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-medium text-muted-foreground transition-colors hover:text-primary"
+            >
+              <InstagramIcon size={16} />
+              @sona_softhouse
+            </a>
+            <p>© 2027 Green Vault App · SonaCloud Software</p>
+          </div>
         </div>
       </footer>
 
