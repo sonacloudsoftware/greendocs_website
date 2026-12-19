@@ -10,8 +10,8 @@ const BREVO_API_URL = 'https://api.brevo.com/v3/smtp/email'
 
 function getEmailConfig() {
   const apiKey = process.env.BREVO_API_KEY?.trim()
-  const to = (process.env.CONTACT_EMAIL_TO ?? 'hello@greendocs.com').trim()
-  const from = (process.env.CONTACT_EMAIL_FROM ?? 'GreenDocs <contato@greendocs.com>')
+  const to = (process.env.CONTACT_EMAIL_TO ?? 'hello@greenvaultapp.com.br').trim()
+  const from = (process.env.CONTACT_EMAIL_FROM ?? 'Green Vault App <contato@greenvaultapp.com.br>')
     .trim()
     .replace(/^"|"$/g, '')
 

@@ -1,6 +1,6 @@
 const DEFAULT_LOGO_KEY = 'statics/green_docs_logo.png'
 
-export const LOGO_ALT = 'GreenDocs'
+export const LOGO_ALT = 'Green Vault App'
 
 function getBucketName() {
   return process.env.AWS_BUCKET_NAME?.trim() ?? ''
@@ -53,5 +53,5 @@ export function getLogoPublicUrl() {
 }
 
 export function getSiteLogoSrc() {
-  return process.env.NEXT_PUBLIC_LOGO_SRC?.trim() ?? '/api/logo'
+  return process.env.NEXT_PUBLIC_LOGO_SRC?.trim() ?? '/logo.png'
 }
