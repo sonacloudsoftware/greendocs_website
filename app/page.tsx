@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import {
   ArrowRight,
@@ -261,7 +262,7 @@ export default function Page() {
           <Brand />
 
           <nav
-            className="hidden items-center gap-8 text-sm text-muted-foreground md:flex"
+            className="hidden items-center gap-6 text-sm text-muted-foreground md:flex lg:gap-8"
             aria-label="Navegação principal"
           >
             <a className="transition-colors hover:text-foreground" href="#produto">
@@ -282,6 +283,9 @@ export default function Page() {
             <a className="transition-colors hover:text-foreground" href="#contato">
               Contato
             </a>
+            <Link className="transition-colors hover:text-foreground" href="/termos-de-uso">
+              Termos de Uso
+            </Link>
           </nav>
 
           <div className="hidden items-center gap-3 md:flex">
@@ -322,6 +326,12 @@ export default function Page() {
               <a href="#contato" onClick={() => setMenuOpen(false)}>
                 Contato
               </a>
+              <Link href="/termos-de-uso" onClick={() => setMenuOpen(false)}>
+                Termos de Uso
+              </Link>
+              <Link href="/politica-de-cancelamento" onClick={() => setMenuOpen(false)}>
+                Cancelamento e Reembolso
+              </Link>
               <a href="/vault" onClick={() => setMenuOpen(false)}>
                 Entrar
               </a>
@@ -701,6 +711,19 @@ export default function Page() {
             </article>
           ))}
         </div>
+
+        <p className="mt-8 text-xs leading-6 text-muted-foreground">
+          Os planos pagos funcionam como assinatura recorrente mensal com pagamento exclusivamente via Pix, sem
+          fidelidade. Consulte os{' '}
+          <Link href="/termos-de-uso" className="font-medium text-primary underline underline-offset-4">
+            Termos de Uso
+          </Link>{' '}
+          e a{' '}
+          <Link href="/politica-de-cancelamento" className="font-medium text-primary underline underline-offset-4">
+            Política de Cancelamento e Reembolso
+          </Link>{' '}
+          (incluindo o direito de arrependimento de 7 dias previsto no CDC).
+        </p>
       </section>
 
       <section id="instagram" className="border-t border-border bg-muted/30">
@@ -861,6 +884,18 @@ export default function Page() {
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between lg:px-8">
           <Brand />
           <div className="flex flex-wrap items-center gap-5">
+            <Link
+              href="/termos-de-uso"
+              className="font-medium text-muted-foreground transition-colors hover:text-primary"
+            >
+              Termos de Uso
+            </Link>
+            <Link
+              href="/politica-de-cancelamento"
+              className="font-medium text-muted-foreground transition-colors hover:text-primary"
+            >
+              Cancelamento e Reembolso
+            </Link>
             <a
               href="https://www.instagram.com/sona_softhouse/"
               target="_blank"
